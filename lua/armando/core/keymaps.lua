@@ -35,27 +35,24 @@ keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer
 -- navigation
 
 -- to keep the cursor in the center
-vim.api.nvim_command("noremap j jzz")
-vim.api.nvim_command("noremap k kzz")
-vim.api.nvim_command("noremap { {zz")
-vim.api.nvim_command("noremap } }zz")
-vim.api.nvim_command("noremap p pzz")
-vim.api.nvim_command("noremap P Pzz")
-vim.api.nvim_command("noremap dd ddzz")
-vim.api.nvim_command("noremap gg ggzz")
-vim.api.nvim_command("noremap G Gzz")
-vim.api.nvim_command("noremap o zzo")
-vim.api.nvim_command("noremap O zzO")
+
+-- vim.api.nvim_command("noremap j jzz")
+-- vim.api.nvim_command("noremap k kzz")
+-- vim.api.nvim_command("noremap { {zz")
+-- vim.api.nvim_command("noremap } }zz")
+-- vim.api.nvim_command("noremap p pzz")
+-- vim.api.nvim_command("noremap P Pzz")
+-- vim.api.nvim_command("noremap dd ddzz")
+-- vim.api.nvim_command("noremap gg ggzz")
+-- vim.api.nvim_command("noremap G Gzz")
+-- vim.api.nvim_command("noremap o zzo")
+-- vim.api.nvim_command("noremap O zzO")
 
 
 -- to move among windows
-vim.api.nvim_command("noremap <Space>h <C-W><C-H>")
-vim.api.nvim_command("noremap <Space>j <C-W><C-J>")
-vim.api.nvim_command("noremap <Space>k <C-W><C-K>")
-vim.api.nvim_command("noremap <Space>l <C-W><C-L>")
+keymap.set("n", "<leader>h", "<C-w>h", { desc = "Finestra a sinistra" })
+keymap.set("n", "<leader>j", "<C-w>j", { desc = "Finestra sotto" })
+keymap.set("n", "<leader>k", "<C-w>k", { desc = "Finestra sopra" })
+keymap.set("n", "<leader>l", "<C-w>l", { desc = "Finestra a destra" })
 
-vim.api.nvim_command("noremap J <cmd>e#<CR>") -- go to previous buffer
-
--- natural tab
-vim.api.nvim_command("nnoremap <Tab> >>")
-vim.api.nvim_command("nnoremap <S-Tab> <<")
+keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Find open buffers" })

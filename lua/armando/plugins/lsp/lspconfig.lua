@@ -4,7 +4,10 @@ return {
   dependencies = {
     "hrsh7th/cmp-nvim-lsp",
     { "antosha417/nvim-lsp-file-operations", config = true },
-    { "folke/neodev.nvim", opts = {} },
+    { "folke/lazydev.nvim", ft = "lua", opts = { library = {
+      { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },},
+    },
     "williamboman/mason-lspconfig.nvim",
   },
   config = function()
@@ -36,9 +39,9 @@ return {
         opts.desc = "Show line diagnostics"
         keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
         opts.desc = "Go to previous diagnostic"
-        keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+        keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
         opts.desc = "Go to next diagnostic"
-        keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+        keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
         opts.desc = "Show documentation for what is under cursor"
         keymap.set("n", "K", vim.lsp.buf.hover, opts)
         opts.desc = "Restart LSP"
@@ -50,54 +53,36 @@ return {
     local capabilities = cmp_nvim_lsp.default_capabilities()
 
     -- diagnostic signs
-    local signs = { Error = " ", Warn = " ", Hint = "󰠠 ", Info = " " }
-    for type, icon in pairs(signs) do
-      local hl = "DiagnosticSign" .. type
-      vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
-    end
+    local sev = vim.diagnostic.severity
+    vim.diagnostic.config({ signs = { text = {
+      [sev.ERROR] = " ", [sev.WARN] = " ", [sev.HINT] = "󰠠 ", [sev.INFO] = " ",
+    } } })
 
     -- configurazione server con nuova API
     vim.lsp.config("*", {
       capabilities = capabilities,
     })
 
-    vim.lsp.config("svelte", {
-      capabilities = capabilities,
-      on_attach = function(client, bufnr)
-        vim.api.nvim_create_autocmd("BufWritePost", {
-          pattern = { "*.js", "*.ts" },
-          callback = function(ctx)
-            client.notify("$/onDidChangeTsOrJsFile", { uri = ctx.match })
-          end,
-        })
-      end,
-    })
+
 
     vim.lsp.config("graphql", {
       capabilities = capabilities,
-      filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
+      filetypes = { "graphql", "gql", "typescriptreact", "javascriptreact" },
     })
 
     vim.lsp.config("emmet_ls", {
       capabilities = capabilities,
-      filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less", "svelte" },
+      filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less"},
     })
 
     vim.lsp.config("lua_ls", {
       capabilities = capabilities,
       settings = {
         Lua = {
-          diagnostics = { globals = { "vim" } },
           completion = { callSnippet = "Replace" },
         },
       },
     })
 
-    -- abilita tutti i server installati da mason
-    local mason_lspconfig = require("mason-lspconfig")
-    local installed = mason_lspconfig.get_installed_servers()
-    for _, server in ipairs(installed) do
-      vim.lsp.enable(server)
-    end
   end,
 }

@@ -1,7 +1,7 @@
 return {
-  "williamboman/mason.nvim",
+  "mason-org/mason.nvim",
   dependencies = {
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
   },
   config = function()
     -- import mason
@@ -35,7 +35,6 @@ return {
         "html",
         "cssls",
         "tailwindcss",
-        "svelte",
     
         -- Altro
         "lua_ls",

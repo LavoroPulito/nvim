@@ -14,6 +14,7 @@ return {
       fg = "#c3ccdc",
       bg = "#112638",
       inactive_bg = "#2c3043",
+      semilightgray = "#7f849c",
     }
 
     local my_lualine_theme = {
@@ -64,7 +65,7 @@ return {
           {
             require("noice").api.status.mode.get,
             cond = require("noice").api.status.mode.has,
-            color = { color = "#ff9e64" }, -- Un bel colore arancione per le macro
+            color = { fg = "#ff9e64" }, -- Un bel colore arancione per le macro
           },
           { "encoding" },
           { "fileformat" },

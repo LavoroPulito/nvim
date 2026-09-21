@@ -1,11 +1,11 @@
 return {
   "nvim-telescope/telescope.nvim",
-  branch = "0.1.x",
   dependencies = {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     "nvim-tree/nvim-web-devicons",
     "folke/todo-comments.nvim",
+    "nvim-telescope/telescope-ui-select.nvim"
   },
   config = function()
     local telescope = require("telescope")
@@ -35,18 +35,36 @@ return {
           "--line-number",
           "--column",
           "--smart-case",
-          "--no-ignore",  -- ignora .gitignore
-          "--hidden",     -- includi file nascosti
+          "--hidden",
+          "--glob=!**/.git/*",
         },
       },
       pickers = {
         find_files = {
           hidden = true,
           no_ignore = true, -- ignora .gitignore anche per find_files
+          find_command = { "rg", "--files", "--hidden", "--glob=!**/.git/*" },
         },
-      },
-    })
+        buffers = {
+          initial_mode = "normal",
+          sort_mru = true,
+          mappings = {
+            n = {
+              ["dd"] = actions.delete_buffer,
+              ["w"] = function()
+                local entry = require("telescope.actions.state").get_selected_entry()
+                vim.api.nvim_buf_call(entry.bufnr, function()
+                  vim.cmd("write")
+                end)
+              end,
+            },
+          },
+        },
+    }
+  })
+
     telescope.load_extension("fzf")
+    telescope.load_extension("ui-select")
 
     local keymap = vim.keymap
     keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Fuzzy find files in cwd" })
