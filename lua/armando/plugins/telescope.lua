@@ -42,7 +42,6 @@ return {
       pickers = {
         find_files = {
           hidden = true,
-          no_ignore = true, -- ignora .gitignore anche per find_files
           find_command = { "rg", "--files", "--hidden", "--glob=!**/.git/*" },
         },
         buffers = {

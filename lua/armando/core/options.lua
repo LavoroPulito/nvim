@@ -1,4 +1,6 @@
+-- disable netrw (nvim-tree replaces it); must be set before plugins load
 vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 local opt = vim.opt -- for conciseness
 
 -- to keep cursor in the center

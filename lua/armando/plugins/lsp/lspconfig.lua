@@ -8,7 +8,7 @@ return {
       { path = "${3rd}/luv/library", words = { "vim%.uv" } },
       },},
     },
-    "williamboman/mason-lspconfig.nvim",
+    "mason-org/mason-lspconfig.nvim",
   },
   config = function()
     local cmp_nvim_lsp = require("cmp_nvim_lsp")
@@ -66,17 +66,14 @@ return {
 
 
     vim.lsp.config("graphql", {
-      capabilities = capabilities,
       filetypes = { "graphql", "gql", "typescriptreact", "javascriptreact" },
     })
 
     vim.lsp.config("emmet_ls", {
-      capabilities = capabilities,
       filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less"},
     })
 
     vim.lsp.config("lua_ls", {
-      capabilities = capabilities,
       settings = {
         Lua = {
           completion = { callSnippet = "Replace" },
