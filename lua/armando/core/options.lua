@@ -47,5 +47,8 @@ opt.splitbelow = true -- split horizontal window to the bottom
 -- turn off swapfile
 opt.swapfile = false
 
-opt.foldlevel = 99
-opt.foldenable = false
+-- folding: treesitter where available (see treesitter.lua), vimtex for LaTeX, indent otherwise
+opt.foldmethod = "indent"
+opt.foldlevel = 99 -- open all folds when opening a file
+opt.foldenable = true
+opt.foldtext = "" -- show the folded line with its syntax highlighting
