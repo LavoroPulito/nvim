@@ -57,3 +57,17 @@ keymap.set("n", "<leader>k", "<C-w>k", { desc = "Finestra sopra" })
 keymap.set("n", "<leader>l", "<C-w>l", { desc = "Finestra a destra" })
 
 keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Find open buffers" })
+
+-- cheatsheet: open/close comandi_vim.md in a vertical split
+local cheatsheet = vim.fn.stdpath("config") .. "/comandi_vim.md"
+local function toggle_cheatsheet()
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.api.nvim_buf_get_name(vim.api.nvim_win_get_buf(win)) == cheatsheet then
+      vim.api.nvim_win_close(win, false)
+      return
+    end
+  end
+  vim.cmd("botright vsplit " .. vim.fn.fnameescape(cheatsheet))
+end
+vim.api.nvim_create_user_command("Comandi", toggle_cheatsheet, { desc = "Apri/chiudi i comandi vim" })
+keymap.set("n", "<leader>?", toggle_cheatsheet, { desc = "Apri/chiudi i comandi vim" })
