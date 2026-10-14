@@ -6,6 +6,14 @@ return {
     require("catppuccin").setup({
       flavour = "auto",
       background = { light = "latte", dark = "mocha" },
+      custom_highlights = function(colors)
+        return {
+          -- higher-contrast cursor line: darker bg in dark mode, white in light mode
+          CursorLine = { bg = vim.o.background == "dark" and colors.crust or "#ffffff", style = { "bold" } },
+          CursorLineNr = { fg = colors.peach, style = { "bold" } },
+          LineNr = { fg = colors.surface1 },
+        }
+      end,
     })
     vim.cmd.colorscheme("catppuccin")
 

@@ -1,18 +1,16 @@
 return {
-  'chomosuke/typst-preview.nvim',
-  -- Usiamo ft = 'typst' così non rallenta l'avvio di Neovim, 
-  -- ma si attiva appena apri un file .typ
-  ft = 'typst', 
-  version = '1.*',
-  
-  -- CRUCIALE: scarica il server di anteprima al momento dell'installazione/aggiornamento
+  "chomosuke/typst-preview.nvim",
+  -- si carica solo quando apri un file .typ, così non rallenta l'avvio
+  ft = "typst",
+  version = "1.*",
+  -- scarica tinymist e websocat all'installazione/aggiornamento
   build = function()
-    require('typst-preview').update()
+    require("typst-preview").update()
   end,
-
-  -- Configurazione opzionale
+  keys = {
+    { "<leader>p", "<cmd>TypstPreviewToggle<cr>", ft = "typst", desc = "Toggle anteprima Typst" },
+  },
   opts = {
-    -- Se vuoi che si apra automaticamente il browser al lancio
-    open_cmd = "open -a firefox %s", -- o "firefox %s", "brave %s", ecc.
+    open_cmd = "open -a Firefox %s",
   },
 }

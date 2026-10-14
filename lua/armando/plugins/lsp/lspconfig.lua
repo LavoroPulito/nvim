@@ -73,6 +73,12 @@ return {
       filetypes = { "html", "typescriptreact", "javascriptreact", "css", "sass", "scss", "less"},
     })
 
+    vim.lsp.config("tinymist", {
+      settings = {
+        exportPdf = "onSave", -- export the PDF next to the .typ file on every save
+      },
+    })
+
     vim.lsp.config("lua_ls", {
       settings = {
         Lua = {
